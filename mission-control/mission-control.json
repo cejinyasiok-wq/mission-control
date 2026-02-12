@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "updatedAt": "2026-02-12T19:40:05Z",
+    "version": "1.0",
+    "source": "mission-control-data-feed"
+  },
+  "summary": {
+    "activeTasks": 3,
+    "completedTasks": 0,
+    "focusMode": false,
+    "systemUptime": "up 1 week, 22 hours, 26 minutes"
+  },
+  "tasks": [
+  {
+    "id": "1",
+    "title": "Draft TikTok script for Rich Rums",
+    "project": "richrums",
+    "priority": 1,
+    "created": 1707734400000,
+    "due": 1707907200000,
+    "completed": false
+  },
+  {
+    "id": "2",
+    "title": "Research competitor clothing brands",
+    "project": "clothing",
+    "priority": 2,
+    "created": 1707648000000,
+    "due": 1707907200000,
+    "completed": false
+  },
+  {
+    "id": "3",
+    "title": "Complete assignment draft",
+    "project": "school",
+    "priority": 1,
+    "created": 1707734400000,
+    "due": 1707993600000,
+    "completed": false
+  }
+],
+  "state": {
+  "version": "3.0.0",
+  "lastUpdated": "2026-02-12T12:00:00Z",
+  "focus": {
+    "active": false,
+    "project": null,
+    "startedAt": null,
+    "elapsedMinutes": 0
+  },
+  "today": {
+    "date": "2026-02-12",
+    "focusMinutes": 0,
+    "tasksCompleted": 0,
+    "tasksCreated": 0
+  },
+  "agents": {
+    "nyx": {
+      "online": false,
+      "lastSeen": null,
+      "currentTask": "Standby",
+      "status": "scheduled"
+    },
+    "smudgy": {
+      "online": true,
+      "lastSeen": "2026-02-12T12:00:00Z",
+      "currentTask": "Building Command Center v3",
+      "status": "active"
+    },
+    "morning": {
+      "online": false,
+      "lastSeen": "2026-02-12T06:00:00Z",
+      "currentTask": "Awaiting 6:00 AM trigger",
+      "status": "scheduled"
+    },
+    "memory": {
+      "online": false,
+      "lastSeen": "2026-02-12T03:00:00Z",
+      "currentTask": "Daily archive complete",
+      "status": "idle"
+    }
+  },
+  "projects": {
+    "richrums": {
+      "name": "Rich Ruminations",
+      "activeTasks": 0,
+      "lastActivity": null,
+      "health": "good"
+    },
+    "clothing": {
+      "name": "Clothing Brand",
+      "activeTasks": 0,
+      "lastActivity": null,
+      "health": "planning"
+    },
+    "agency": {
+      "name": "AI Creative Agency",
+      "activeTasks": 0,
+      "lastActivity": null,
+      "health": "good"
+    },
+    "school": {
+      "name": "School",
+      "activeTasks": 0,
+      "lastActivity": null,
+      "health": "good"
+    }
+  },
+  "ui": {
+    "selectedProject": "all",
+    "expandedPanels": ["tasks", "office"],
+    "lastSync": null
+  }
+},
+  "timestamp": 1770925205
+}

@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg: #0f1115;
+            --panel: #181a20;
+            --elevated: #1f222a;
+            --border: #2a2e38;
+            --text: #e6e8ec;
+            --text-muted: #6b7280;
+            --accent: #3b82f6;
+            --accent-dim: rgba(59, 130, 246, 0.1);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --p0: #ef4444;
+            --p1: #f59e0b;
+            --p2: #3b82f6;
+            --p3: #6b7280;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Header */
+        .header {
+            height: 56px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .logo-text {
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .header-stats {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .h-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .h-stat-value {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .h-stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .clock {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        /* Layout */
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 320px 280px;
+            gap: 20px;
+            padding: 76px 24px 24px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+        
+        .card-body {
+            padding: 16px 20px;
+        }
+        
+        /* Task Form */
+        .task-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .task-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+        
+        .task-input:focus {
+            border-color: var(--accent);
+        }
+        
+        .task-input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 100px 100px;
+            gap: 8px;
+        }
+        
+        .select {
+            padding: 10px 12px;
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+        }
+        
+        .btn {
+            padding: 10px 16px;
+            background: var(--accent);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.15s;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 8px;
+            padding: 0 20px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .filter-btn {
+            padding: 6px 12px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-muted);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        /* Task List */
+        .task-list {
+            max-height: calc(100vh - 400px);
+            overflow-y: auto;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+        
+        .task-item:hover {
+            background: var(--elevated);
+        }
+        
+        .task-priority {
+            width: 4px;
+            height: 40px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+        
+        .task-priority.p0 { background: var(--p0); }
+        .task-priority.p1 { background: var(--p1); }
+        .task-priority.p2 { background: var(--p2); }
+        .task-priority.p3 { background: var(--p3); }
+        
+        .task-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .task-title {
+            font-weight: 500;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .task-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .task-timer {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .task-timer.urgent {
+            color: var(--danger);
+            font-weight: 500;
+        }
+        
+        .task-actions {
+            display: flex;
+            gap: 4px;
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+        
+        .task-item:hover .task-actions {
+            opacity: 1;
+        }
+        
+        .action-btn {
+            padding: 6px 10px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-muted);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        
+        .action-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        .action-btn.done:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success);
+            color: var(--success);
+        }
+        
+        /* Focus Widget */
+        .focus-widget {
+            text-align: center;
+            padding: 24px;
+        }
+        
+        .focus-timer {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        
+        .focus-project {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .focus-controls {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .focus-select {
+            flex: 1;
+        }
+        
+        .focus-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .focus-stat {
+            text-align: center;
+        }
+        
+        .focus-stat-value {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .focus-stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        
+        /* Project Cards */
+        .project-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .project-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--elevated);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        
+        .project-item:hover {
+            background: var(--border);
+        }
+        
+        .project-icon {
+            font-size: 20px;
+        }
+        
+        .project-info {
+            flex: 1;
+        }
+        
+        .project-name {
+            font-weight: 500;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+        
+        .project-count {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .project-health {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .health-good { background: var(--success); }
+        .health-warning { background: var(--warning); }
+        .health-danger { background: var(--danger); }
+        
+        /* Agent Status */
+        .agent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .agent-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            background: var(--elevated);
+            border-radius: 6px;
+        }
+        
+        .agent-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            background: var(--border);
+        }
+        
+        .agent-item.online .agent-avatar {
+            background: var(--accent-dim);
+        }
+        
+        .agent-info {
+            flex: 1;
+        }
+        
+        .agent-name {
+            font-weight: 500;
+            font-size: 13px;
+        }
+        
+        .agent-status {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        
+        .agent-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+        }
+        
+        .agent-item.online .agent-dot {
+            background: var(--success);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+        
+        /* Activity Feed */
+        .activity-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .activity-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            width: 50px;
+            flex-shrink: 0;
+        }
+        
+        .activity-text {
+            flex: 1;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        
+        /* Empty State */
+        .empty {
+            padding: 40px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .layout {
+                grid-template-columns: 1fr 300px;
+            }
+            .sidebar-right {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">MC</div>
+            <div class="logo-text">Mission Control</div>
+        </div>
+        
+        <div class="header-stats">
+            <div class="h-stat">
+                <div class="h-stat-value" id="stat-tasks">0</div>
+                <div class="h-stat-label">Tasks</div>
+            </div>
+            <div class="h-stat">
+                <div class="h-stat-value" id="stat-focus">0h</div>
+                <div class="h-stat-label">Focus</div>
+            </div>
+            <div class="h-stat">
+                <div class="h-stat-value" id="stat-agents">0</div>
+                <div class="h-stat-label">Agents</div>
+            </div>
+        </div>
+        
+        <div class="clock" id="clock">--:--</div>
+    </header>
+
+    <div class="layout">
+        <!-- Main Column -->
+        <div class="main">
+            <!-- Tasks Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Tasks</div>
+                </div>
+                
+                <div class="card-body">
+                    <form class="task-form" id="task-form">
+                        <input type="text" class="task-input" id="task-title" placeholder="What needs to be done?" required>
+                        <div class="form-row">
+                            <select class="select" id="task-project">
+                                <option value="richrums">Rich Rums</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="agency">Agency</option>
+                                <option value="school">School</option>
+                            </select>
+                            <select class="select" id="task-priority">
+                                <option value="1">P1</option>
+                                <option value="2" selected>P2</option>
+                                <option value="3">P3</option>
+                            </select>
+                            <button type="submit" class="btn">Add</button>
+                        </div>
+                    </form>
+                    
+                    <div class="filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="richrums">Rich Rums</button>
+                        <button class="filter-btn" data-filter="clothing">Clothing</button>
+                        <button class="filter-btn" data-filter="agency">Agency</button>
+                        <button class="filter-btn" data-filter="school">School</button>
+                    </div>
+                </div>
+                
+                <div class="task-list" id="task-list">
+                    <!-- Tasks rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Focus Card -->
+            <div class="card" style="margin-bottom: 20px;">
+                <div class="card-header">
+                    <div class="card-title">Focus</div>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div class="focus-widget" id="focus-widget">
+                        <div class="focus-timer" id="focus-timer">00:00</div>
+                        <div class="focus-project" id="focus-project">Select a project</div>
+                        <div class="focus-controls">
+                            <select class="select focus-select" id="focus-select">
+                                <option value="">Select project...</option>
+                                <option value="richrums">Rich Rums</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="agency">Agency</option>
+                                <option value="school">School</option>
+                            </select>
+                            <button class="btn" id="focus-btn" onclick="toggleFocus()">Start</button>
+                        </div>
+                        <div class="focus-stats">
+                            <div class="focus-stat">
+                                <div class="focus-stat-value" id="focus-today">0h</div>
+                                <div class="focus-stat-label">Today</div>
+                            </div>
+                            <div class="focus-stat">
+                                <div class="focus-stat-value" id="focus-week">0h</div>
+                                <div class="focus-stat-label">This Week</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Card -->
+            <div class="card" style="margin-bottom: 20px;">
+                <div class="card-header">
+                    <div class="card-title">Projects</div>
+                </div>
+                <div class="card-body">
+                    <div class="project-grid" id="project-grid">
+                        <!-- Projects rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agents Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Agents</div>
+                </div>
+                <div class="card-body">
+                    <div class="agent-list" id="agent-list">
+                        <!-- Agents rendered here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="sidebar-right">
+            <!-- Activity Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Activity</div>
+                </div>
+                <div class="card-body">
+                    <div class="activity-list" id="activity-list">
+                        <!-- Activity rendered here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Store
+        let tasks = JSON.parse(localStorage.getItem('mc_tasks') || '[]');
+        let focusData = JSON.parse(localStorage.getItem('mc_focus') || '{"active":false,"project":null,"started":null,"minutesToday":0,"minutesWeek":0}');
+        let currentFilter = 'all';
+        let focusInterval = null;
+
+        // Priority config
+        const PRIORITIES = {
+            0: { label: 'P0', color: 'p0', hours: 24 },
+            1: { label: 'P1', color: 'p1', hours: 48 },
+            2: { label: 'P2', color: 'p2', hours: 72 },
+            3: { label: 'P3', color: 'p3', hours: 168 }
+        };
+
+        const PROJECTS = {
+            richrums: { name: 'Rich Rums', icon: '🎬' },
+            clothing: { name: 'Clothing', icon: '👕' },
+            agency: { name: 'Agency', icon: '🤖' },
+            school: { name: 'School', icon: '📚' }
+        };
+
+        const AGENTS = {
+            nyx: { name: 'Nyx', icon: '🌑', status: 'Night Ops', online: false },
+            smudgy: { name: 'Smudgy', icon: '⚡', status: 'Active', online: true },
+            morning: { name: 'Morning', icon: '🌅', status: 'Scheduled', online: false },
+            memory: { name: 'Memory', icon: '📚', status: 'Standby', online: false }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateClock();
+            setInterval(updateClock, 1000);
+            renderTasks();
+            renderProjects();
+            renderAgents();
+            renderActivity();
+            updateStats();
+            updateFocusDisplay();
+            
+            // Resume focus if active
+            if (focusData.active && focusData.started) {
+                startFocusTimer();
+            }
+
+            // Event listeners
+            document.getElementById('task-form').addEventListener('submit', handleAddTask);
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentFilter = btn.dataset.filter;
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderTasks();
+                });
+            });
+        });
+
+        // Clock
+        function updateClock() {
+            const now = new Date();
+            const dublin = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Dublin' }));
+            const hours = dublin.getHours().toString().padStart(2, '0');
+            const minutes = dublin.getMinutes().toString().padStart(2, '0');
+            document.getElementById('clock').textContent = `${hours}:${minutes}`;
+        }
+
+        // Task Functions
+        function handleAddTask(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('task-title').value;
+            const project = document.getElementById('task-project').value;
+            const priority = parseInt(document.getElementById('task-priority').value);
+            
+            const task = {
+                id: Date.now().toString(),
+                title,
+                project,
+                priority,
+                created: Date.now(),
+                due: Date.now() + (PRIORITIES[priority].hours * 60 * 60 * 1000),
+                completed: false
+            };
+            
+            tasks.push(task);
+            saveTasks();
+            renderTasks();
+            updateStats();
+            
+            document.getElementById('task-form').reset();
+            document.getElementById('task-title').focus();
+        }
+
+        function completeTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            saveTasks();
+            renderTasks();
+            updateStats();
+        }
+
+        function snoozeTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.due += 24 * 60 * 60 * 1000;
+                saveTasks();
+                renderTasks();
+            }
+        }
+
+        function saveTasks() {
+            localStorage.setItem('mc_tasks', JSON.stringify(tasks));
+        }
+
+        // Render Functions
+        function renderTasks() {
+            const list = document.getElementById('task-list');
+            let filtered = currentFilter === 'all' ? tasks : tasks.filter(t => t.project === currentFilter);
+            
+            // Sort by priority then due date
+            filtered.sort((a, b) => {
+                if (a.priority !== b.priority) return a.priority - b.priority;
+                return a.due - b.due;
+            });
+            
+            if (filtered.length === 0) {
+                list.innerHTML = '<div class="empty">No tasks</div>';
+                return;
+            }
+            
+            list.innerHTML = filtered.map(task => {
+                const remaining = task.due - Date.now();
+                const hoursLeft = Math.floor(remaining / (1000 * 60 * 60));
+                const isUrgent = hoursLeft < 6;
+                const timerText = hoursLeft < 0 ? 'OVERDUE' : hoursLeft < 24 ? `${hoursLeft}h` : `${Math.floor(hoursLeft/24)}d`;
+                
+                return `
+                    <div class="task-item">
+                        <div class="task-priority ${PRIORITIES[task.priority].color}"></div>
+                        <div class="task-content">
+                            <div class="task-title">${escapeHtml(task.title)}</div>
+                            <div class="task-meta">
+                                <span>${PROJECTS[task.project].icon} ${PROJECTS[task.project].name}</span>
+                                <span>${PRIORITIES[task.priority].label}</span>
+                            </div>
+                        </div>
+                        <div class="task-timer ${isUrgent ? 'urgent' : ''}">${timerText}</div>
+                        <div class="task-actions">
+                            <button class="action-btn done" onclick="completeTask('${task.id}')">Done</button>
+                            <button class="action-btn" onclick="snoozeTask('${task.id}')">+24h</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('project-grid');
+            
+            grid.innerHTML = Object.entries(PROJECTS).map(([key, proj]) => {
+                const count = tasks.filter(t => t.project === key).length;
+                const p1 = tasks.filter(t => t.project === key && t.priority === 1).length;
+                const health = p1 > 2 ? 'health-danger' : p1 > 0 ? 'health-warning' : 'health-good';
+                
+                return `
+                    <div class="project-item" onclick="filterProject('${key}')">
+                        <div class="project-icon">${proj.icon}</div>
+                        <div class="project-info">
+                            <div class="project-name">${proj.name}</div>
+                            <div class="project-count">${count} tasks${p1 > 0 ? `, ${p1} P1` : ''}</div>
+                        </div>
+                        <div class="project-health ${health}"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAgents() {
+            const list = document.getElementById('agent-list');
+            
+            list.innerHTML = Object.entries(AGENTS).map(([key, agent]) => `
+                <div class="agent-item ${agent.online ? 'online' : ''}">
+                    <div class="agent-avatar">${agent.icon}</div>
+                    <div class="agent-info">
+                        <div class="agent-name">${agent.name}</div>
+                        <div class="agent-status">${agent.status}</div>
+                    </div>
+                    <div class="agent-dot"></div>
+                </div>
+            `).join('');
+        }
+
+        function renderActivity() {
+            const list = document.getElementById('activity-list');
+            const activities = [
+                { time: '12:00', text: 'Task completed: Draft TikTok script' },
+                { time: '11:30', text: 'Focus session: Rich Rums (45m)' },
+                { time: '10:15', text: 'New task: Research competitors' },
+                { time: '09:00', text: 'Morning briefing delivered' }
+            ];
+            
+            list.innerHTML = activities.map(a => `
+                <div class="activity-item">
+                    <div class="activity-time">${a.time}</div>
+                    <div class="activity-text">${a.text}</div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('stat-tasks').textContent = tasks.length;
+            document.getElementById('stat-focus').textContent = Math.floor(focusData.minutesToday / 60) + 'h';
+            document.getElementById('stat-agents').textContent = Object.values(AGENTS).filter(a => a.online).length;
+        }
+
+        // Focus Functions
+        function toggleFocus() {
+            if (focusData.active) {
+                stopFocus();
+            } else {
+                startFocus();
+            }
+        }
+
+        function startFocus() {
+            const project = document.getElementById('focus-select').value;
+            if (!project) return;
+            
+            focusData.active = true;
+            focusData.project = project;
+            focusData.started = Date.now();
+            saveFocus();
+            
+            document.getElementById('focus-btn').textContent = 'Stop';
+            document.getElementById('focus-project').textContent = PROJECTS[project].name;
+            document.getElementById('focus-select').disabled = true;
+            
+            startFocusTimer();
+        }
+
+        function stopFocus() {
+            if (focusData.started) {
+                const elapsed = Math.floor((Date.now() - focusData.started) / 60000);
+                focusData.minutesToday += elapsed;
+                focusData.minutesWeek += elapsed;
+            }
+            
+            focusData.active = false;
+            focusData.project = null;
+            focusData.started = null;
+            saveFocus();
+            
+            document.getElementById('focus-btn').textContent = 'Start';
+            document.getElementById('focus-project').textContent = 'Select a project';
+            document.getElementById('focus-select').disabled = false;
+            document.getElementById('focus-select').value = '';
+            
+            clearInterval(focusInterval);
+            updateFocusDisplay();
+            updateStats();
+        }
+
+        function startFocusTimer() {
+            focusInterval = setInterval(() => {
+                if (focusData.started) {
+                    const elapsed = Math.floor((Date.now() - focusData.started) / 60000);
+                    const hours = Math.floor(elapsed / 60);
+                    const mins = elapsed % 60;
+                    document.getElementById('focus-timer').textContent = 
+                        `${hours.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}`;
+                }
+            }, 1000);
+        }
+
+        function updateFocusDisplay() {
+            document.getElementById('focus-today').textContent = Math.floor(focusData.minutesToday / 60) + 'h';
+            document.getElementById('focus-week').textContent = Math.floor(focusData.minutesWeek / 60) + 'h';
+            
+            if (focusData.active && focusData.started) {
+                const elapsed = Math.floor((Date.now() - focusData.started) / 60000);
+                const hours = Math.floor(elapsed / 60);
+                const mins = elapsed % 60;
+                document.getElementById('focus-timer').textContent = 
+                    `${hours.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}`;
+            }
+        }
+
+        function saveFocus() {
+            localStorage.setItem('mc_focus', JSON.stringify(focusData));
+        }
+
+        // Utility
+        function filterProject(project) {
+            currentFilter = project;
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.filter === project);
+            });
+            renderTasks();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

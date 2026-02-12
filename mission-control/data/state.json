@@ -1,0 +1,73 @@
+{
+  "version": "3.0.0",
+  "lastUpdated": "2026-02-12T12:00:00Z",
+  "focus": {
+    "active": false,
+    "project": null,
+    "startedAt": null,
+    "elapsedMinutes": 0
+  },
+  "today": {
+    "date": "2026-02-12",
+    "focusMinutes": 0,
+    "tasksCompleted": 0,
+    "tasksCreated": 0
+  },
+  "agents": {
+    "nyx": {
+      "online": false,
+      "lastSeen": null,
+      "currentTask": "Standby",
+      "status": "scheduled"
+    },
+    "smudgy": {
+      "online": true,
+      "lastSeen": "2026-02-12T12:00:00Z",
+      "currentTask": "Building Command Center v3",
+      "status": "active"
+    },
+    "morning": {
+      "online": false,
+      "lastSeen": "2026-02-12T06:00:00Z",
+      "currentTask": "Awaiting 6:00 AM trigger",
+      "status": "scheduled"
+    },
+    "memory": {
+      "online": false,
+      "lastSeen": "2026-02-12T03:00:00Z",
+      "currentTask": "Daily archive complete",
+      "status": "idle"
+    }
+  },
+  "projects": {
+    "richrums": {
+      "name": "Rich Ruminations",
+      "activeTasks": 0,
+      "lastActivity": null,
+      "health": "good"
+    },
+    "clothing": {
+      "name": "Clothing Brand",
+      "activeTasks": 0,
+      "lastActivity": null,
+      "health": "planning"
+    },
+    "agency": {
+      "name": "AI Creative Agency",
+      "activeTasks": 0,
+      "lastActivity": null,
+      "health": "good"
+    },
+    "school": {
+      "name": "School",
+      "activeTasks": 0,
+      "lastActivity": null,
+      "health": "good"
+    }
+  },
+  "ui": {
+    "selectedProject": "all",
+    "expandedPanels": ["tasks", "office"],
+    "lastSync": null
+  }
+}

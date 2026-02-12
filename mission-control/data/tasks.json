@@ -1,0 +1,29 @@
+[
+  {
+    "id": "1",
+    "title": "Draft TikTok script for Rich Rums",
+    "project": "richrums",
+    "priority": 1,
+    "created": 1707734400000,
+    "due": 1707907200000,
+    "completed": false
+  },
+  {
+    "id": "2",
+    "title": "Research competitor clothing brands",
+    "project": "clothing",
+    "priority": 2,
+    "created": 1707648000000,
+    "due": 1707907200000,
+    "completed": false
+  },
+  {
+    "id": "3",
+    "title": "Complete assignment draft",
+    "project": "school",
+    "priority": 1,
+    "created": 1707734400000,
+    "due": 1707993600000,
+    "completed": false
+  }
+]
