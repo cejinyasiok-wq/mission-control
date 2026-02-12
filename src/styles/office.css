@@ -1,0 +1,188 @@
+/* Office Layout */
+.office-container {
+  position: relative;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+}
+
+/* Floor divider */
+.floor-divider {
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--color-border), var(--color-accent), var(--color-border), transparent);
+  position: relative;
+}
+.floor-divider::after {
+  content: '▼ STAIRS ▼';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-panel);
+  padding: 0 0.75rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+/* CEO Suite */
+.ceo-suite {
+  padding: 1.25rem;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.03) 0%, transparent 100%);
+  min-height: 120px;
+  position: relative;
+}
+
+.ceo-window {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  width: 60px;
+  height: 50px;
+  border: 2px solid var(--color-border);
+  border-radius: 0.375rem;
+  background: linear-gradient(180deg, #1a1f3a 0%, #0d1025 100%);
+  overflow: hidden;
+}
+.ceo-window::before {
+  content: '✦';
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font-size: 6px;
+  color: #fef08a;
+  animation: twinkle 3s ease-in-out infinite;
+}
+.ceo-window::after {
+  content: '✦';
+  position: absolute;
+  top: 20px;
+  right: 10px;
+  font-size: 4px;
+  color: #fef08a;
+  animation: twinkle 3s ease-in-out infinite 1.5s;
+}
+
+/* Desk */
+.desk {
+  background: var(--color-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  position: relative;
+  transition: border-color 0.3s;
+}
+.desk:hover { border-color: var(--color-accent); }
+.desk.active { border-color: var(--color-success); box-shadow: 0 0 12px rgba(16, 185, 129, 0.1); }
+.desk.delivering { border-color: var(--color-warning); }
+
+/* Monitor */
+.monitor {
+  width: 36px;
+  height: 24px;
+  background: #0a0c10;
+  border: 1.5px solid var(--color-border);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+.monitor::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 3px;
+  background: var(--color-border);
+  border-radius: 0 0 2px 2px;
+}
+.monitor.on {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.3);
+}
+.monitor.on .code-lines { display: block; }
+.monitor.screensaver {
+  border-color: var(--color-text-muted);
+}
+
+/* Code lines on active monitor */
+.code-lines {
+  display: none;
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  right: 3px;
+}
+.code-line {
+  height: 1.5px;
+  background: var(--color-accent);
+  opacity: 0.5;
+  margin-bottom: 2px;
+  border-radius: 1px;
+  animation: code-type 2s ease-in-out infinite;
+}
+.code-line:nth-child(1) { width: 70%; animation-delay: 0s; }
+.code-line:nth-child(2) { width: 50%; animation-delay: 0.3s; }
+.code-line:nth-child(3) { width: 85%; animation-delay: 0.6s; }
+.code-line:nth-child(4) { width: 40%; animation-delay: 0.9s; }
+
+/* Chair */
+.chair {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-border);
+  border: 1.5px solid var(--color-text-muted);
+  position: relative;
+}
+
+/* Open office floor */
+.office-floor {
+  padding: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  min-height: 120px;
+}
+
+/* CEO inbox tray */
+.inbox-tray {
+  width: 32px;
+  height: 12px;
+  background: var(--color-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  position: relative;
+}
+.inbox-tray.has-items::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  background: var(--color-warning);
+  border-radius: 1px;
+  animation: inbox-bounce 1s ease-in-out infinite;
+}
+
+/* Add agent button in office */
+.add-workstation {
+  border: 2px dashed var(--color-border);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 100px;
+  min-height: 90px;
+  color: var(--color-text-muted);
+}
+.add-workstation:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: rgba(59, 130, 246, 0.05);
+}

@@ -1,0 +1,111 @@
+/* All @keyframes */
+
+/* Monitor glow pulse */
+@keyframes monitor-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(59, 130, 246, 0.3); }
+  50% { box-shadow: 0 0 16px rgba(59, 130, 246, 0.5); }
+}
+
+/* Typing bob for working characters */
+@keyframes typing-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* ZZZ float for sleeping */
+@keyframes zzz-float {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  50% { transform: translateY(-6px) scale(1); opacity: 1; }
+  100% { transform: translateY(-12px) scale(0.8); opacity: 0; }
+}
+
+/* Code typing on monitor */
+@keyframes code-type {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+/* Inbox bounce for new items */
+@keyframes inbox-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* Status dot pulse */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Star twinkle in window */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Document held by delivering agent */
+@keyframes document-hold {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+/* Screensaver bounce on idle monitors */
+@keyframes screensaver-bounce {
+  0% { top: 2px; left: 3px; }
+  25% { top: 2px; left: calc(100% - 6px); }
+  50% { top: calc(100% - 6px); left: calc(100% - 6px); }
+  75% { top: calc(100% - 6px); left: 3px; }
+  100% { top: 2px; left: 3px; }
+}
+
+/* Toast notifications */
+@keyframes toast-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes toast-out {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+/* Delivery walk path */
+@keyframes walk-to-ceo {
+  0% { transform: var(--walk-start); }
+  40% { transform: translate(var(--walk-mid-x, 0px), var(--walk-mid-y, -60px)); }
+  70% { transform: var(--walk-end); }
+  100% { transform: var(--walk-end); }
+}
+
+@keyframes walk-return {
+  0% { transform: var(--walk-end); }
+  60% { transform: translate(var(--walk-mid-x, 0px), var(--walk-mid-y, -60px)); }
+  100% { transform: var(--walk-start); }
+}
+
+/* CEO review animation */
+@keyframes ceo-review {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.05); }
+  40% { transform: scale(1); }
+}
+
+/* Fade in utility */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Spin for loading */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
