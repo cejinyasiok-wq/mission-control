@@ -1,5 +1,6 @@
 import { h } from '../utils/dom.js';
 import { store } from '../store/Store.js';
+import { gateway } from '../gateway/client.js';
 import { dublinTime, dublinDate } from '../utils/time.js';
 
 export function Header() {
@@ -18,13 +19,17 @@ export function Header() {
       connecting: 'connecting',
       reconnecting: 'connecting',
       disconnected: 'offline',
+      failed: 'failed',
     };
     const statusLabels = {
       connected: 'Online',
       connecting: 'Connecting...',
       reconnecting: 'Reconnecting...',
       disconnected: 'Offline',
+      failed: 'Connection Failed',
     };
+
+    const showReconnect = gw.status === 'failed';
 
     el.innerHTML = `
       <div class="flex items-center gap-3">
@@ -36,6 +41,7 @@ export function Header() {
         <div class="flex items-center gap-1.5 ml-2">
           <span class="status-dot ${statusColors[gw.status] || 'offline'}"></span>
           <span class="text-xs ${gw.status === 'connected' ? 'text-success' : 'text-text-muted'}">${statusLabels[gw.status] || 'Offline'}</span>
+          ${showReconnect ? `<button id="gw-reconnect-btn" class="btn btn-sm btn-primary ml-2">Reconnect</button>` : ''}
         </div>
       </div>
       <div class="flex items-center gap-4 text-xs text-text-muted">
@@ -54,6 +60,14 @@ export function Header() {
         </div>
       </div>
     `;
+
+    // Attach reconnect handler
+    const reconnectBtn = el.querySelector('#gw-reconnect-btn');
+    if (reconnectBtn) {
+      reconnectBtn.addEventListener('click', () => {
+        gateway.reconnect();
+      });
+    }
   }
 
   render();

@@ -145,6 +145,9 @@
   flex-wrap: wrap;
   gap: 1rem;
   min-height: 120px;
+  max-height: 280px;
+  overflow-y: auto;
+  align-content: flex-start;
 }
 
 /* CEO inbox tray */
@@ -179,6 +182,7 @@
   transition: all 0.2s;
   min-width: 100px;
   min-height: 90px;
+  flex-shrink: 0;
   color: var(--color-text-muted);
 }
 .add-workstation:hover {

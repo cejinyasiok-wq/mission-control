@@ -12,7 +12,7 @@ export function AgentWorkstation(agent) {
   const monitorClass = isActive ? 'on' : (agent.status === 'idle' ? 'screensaver' : '');
 
   const el = h('div', {
-    class: `desk ${isActive ? 'active' : ''} ${isDelivering ? 'delivering' : ''} flex flex-col items-center gap-2 min-w-[100px] cursor-pointer`,
+    class: `desk ${isActive ? 'active' : ''} ${isDelivering ? 'delivering' : ''} flex flex-col items-center gap-2 min-w-[100px] flex-shrink-0 cursor-pointer`,
     dataset: { desk: String(agent.deskPosition), agentId: agent.id },
     title: `${agent.name} — ${agent.role}\nStatus: ${agent.status}`,
   });

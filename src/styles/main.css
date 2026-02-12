@@ -59,6 +59,7 @@
 .status-dot.offline { background: var(--color-danger); }
 .status-dot.idle { background: var(--color-warning); }
 .status-dot.connecting { background: var(--color-warning); animation: pulse-dot 1.5s ease-in-out infinite; }
+.status-dot.failed { background: var(--color-danger); opacity: 0.5; }
 
 /* Priority indicator */
 .priority-bar { width: 4px; border-radius: 2px; flex-shrink: 0; }

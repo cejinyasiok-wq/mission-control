@@ -5,15 +5,17 @@
 
 const GATEWAY_URL = 'ws://127.0.0.1:18789';
 const RECONNECT_DELAYS = [1000, 2000, 4000, 8000, 15000];
+const MAX_RECONNECT_ATTEMPTS = 10;
 const HEARTBEAT_INTERVAL = 30000;
 
-/** @type {'disconnected'|'connecting'|'connected'|'reconnecting'} */
+/** @type {'disconnected'|'connecting'|'connected'|'reconnecting'|'failed'} */
 let connectionState = 'disconnected';
 /** @type {WebSocket|null} */
 let ws = null;
 let reconnectAttempt = 0;
 let reconnectTimer = null;
 let heartbeatTimer = null;
+let manualReconnect = false; // Flag to bypass max retry limit on manual connect
 
 /** @type {Set<(state: string) => void>} */
 const stateListeners = new Set();
@@ -35,7 +37,14 @@ function scheduleHeartbeat() {
 }
 
 function connect() {
+  // Already connected or connecting
   if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
+  
+  // Check max retry limit (unless manually triggered)
+  if (!manualReconnect && reconnectAttempt >= MAX_RECONNECT_ATTEMPTS) {
+    setState('failed');
+    return;
+  }
 
   setState(reconnectAttempt > 0 ? 'reconnecting' : 'connecting');
 
@@ -48,6 +57,7 @@ function connect() {
 
   ws.onopen = () => {
     reconnectAttempt = 0;
+    manualReconnect = false;
     setState('connected');
     scheduleHeartbeat();
   };
@@ -81,12 +91,20 @@ function disconnect() {
   clearTimeout(reconnectTimer);
   clearInterval(heartbeatTimer);
   reconnectAttempt = 0;
+  manualReconnect = false;
   if (ws) {
     ws.onclose = null;
     ws.close();
     ws = null;
   }
   setState('disconnected');
+}
+
+function reconnect() {
+  manualReconnect = true;
+  reconnectAttempt = 0;
+  disconnect();
+  connect();
 }
 
 function send(data) {
@@ -119,6 +137,7 @@ function isConnected() {
 export const gateway = {
   connect,
   disconnect,
+  reconnect,
   send,
   onStateChange,
   onMessage,
